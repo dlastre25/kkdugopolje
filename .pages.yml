@@ -1,10 +1,11 @@
-﻿media:
+media:
   - name: images
     label: Slike
     input: assets/images
     output: assets/images
     categories: [image]
     rename: safe
+
   - name: documents
     label: Dokumenti
     input: assets
@@ -23,55 +24,60 @@ content:
         path: data/news.json
         format: json
         list: true
-        view:
-          primary: title
-          fields: [date, tag, title]
-          sort: date
-          order: desc
         fields:
           - name: title
             label: Naslov
             type: string
             required: true
+
           - name: slug
             label: URL oznaka
             type: string
             description: "Kratka oznaka bez razmaka, npr. sluzbena-web-stranica. Ako ostane prazno, stranica će koristiti naslov."
+
           - name: date
             label: Datum objave
             type: date
             required: true
+
           - name: tag
             label: Oznaka
             type: string
             required: true
+
           - name: subtitle
             label: Podnaslov
             type: text
             required: true
+
           - name: summary
             label: Kratki tekst za karticu
             type: text
             required: true
             description: "Prikazuje se na naslovnici ispod naslova. Neka bude 1-2 rečenice."
+
           - name: content
             label: Puni tekst članka
             type: text
             required: true
             description: "Ovo se prikazuje na stranici članka. Za novi odlomak ostavite prazan red."
+
           - name: url
             label: Stari ručni link
             type: string
             required: false
             description: "Više nije potrebno za novosti. Kartica se automatski otvara kao novost.html?slug=..."
+
           - name: image
             label: Slika
             type: image
             options:
               media: images
+
           - name: alt
             label: Opis slike
             type: string
+
           - name: featured
             label: Istaknuta novost
             type: boolean
@@ -82,20 +88,17 @@ content:
         path: data/results.json
         format: json
         list: true
-        view:
-          primary: home
-          fields: [date, categoryLabel, home, away, score]
-          sort: date
-          order: desc
         fields:
           - name: date
             label: Datum utakmice
             type: date
             description: "Upišite kad je poznat točan datum. Ako nije poznat, ostavite prazno i unesite okvirni termin."
+
           - name: dateNote
             label: Okvirni termin
             type: string
             description: "Primjer: Studeni 2026. Prikazuje se samo dok datum utakmice nije upisan."
+
           - name: category
             label: Filter kategorija
             type: select
@@ -116,28 +119,34 @@ content:
                   label: Turnir Sv. Mihovila
                 - name: mladji-kadeti
                   label: MLAĐI KADETI
+
           - name: categoryLabel
             label: Naziv kategorije
             type: string
             required: true
             description: "Tekst koji se prikazuje u tablici, npr. U10 liga, Kadetkinje U16, Djevojčice U13 Grupa A, Djevojčice U13 Grupa B ili MLAĐI KADETI. Grupu odaberite u polju Filter kategorija."
+
           - name: round
             label: Kolo
             type: string
             required: true
+
           - name: home
             label: Domaćin
             type: string
             required: true
+
           - name: away
             label: Gost
             type: string
             required: true
+
           - name: score
             label: Rezultat
             type: string
             required: true
             description: "Primjer: 52 - 48 ili - ako rezultat još nije upisan. Tablica automatski zbraja odigrane utakmice: pobjeda 2 boda, poraz 1 bod. Neriješen rezultat (uključujući 0 - 0) ne ulazi u tablicu."
+
           - name: scorers
             label: Strijelci
             type: text
@@ -149,9 +158,6 @@ content:
         path: data/standings.json
         format: json
         list: true
-        view:
-          primary: club
-          fields: [categoryLabel, club]
         fields:
           - name: category
             label: Liga / filter
@@ -171,11 +177,13 @@ content:
                   label: Kadetkinje U16
                 - name: mladji-kadeti
                   label: MLAĐI KADETI
+
           - name: categoryLabel
             label: Naziv lige
             type: string
             required: true
             description: "Primjer: Djevojčice U14, Kadetkinje U16 ili MLAĐI KADETI."
+
           - name: club
             label: Klub
             type: string
@@ -188,9 +196,6 @@ content:
         path: data/downloads.json
         format: json
         list: true
-        view:
-          primary: title
-          fields: [category, description, file]
         fields:
           - name: category
             label: Kategorija / filter
@@ -210,16 +215,19 @@ content:
                   label: Kadetkinje U16
                 - name: mladji-kadeti
                   label: MLAĐI KADETI
+
           - name: title
             label: Naslov kartice
             type: string
             required: true
             description: "Primjer: U13, U14, U16 ili MLAĐI KADETI."
+
           - name: description
             label: Opis
             type: string
             required: true
             description: "Primjer: Grupa B - Regija Jug."
+
           - name: file
             label: PDF dokument
             type: file
@@ -235,9 +243,6 @@ content:
         path: data/gallery.json
         format: json
         list: true
-        view:
-          primary: alt
-          fields: [alt, layout]
         fields:
           - name: image
             label: Slika
@@ -245,10 +250,12 @@ content:
             required: true
             options:
               media: images
+
           - name: alt
             label: Opis slike
             type: string
             required: true
+
           - name: layout
             label: Veličina prikaza
             type: select
