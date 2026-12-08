@@ -3,6 +3,7 @@
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const analyticsId = "";
+  const homepageNewsLimit = 7;
 
   function run(fn) {
     try {
@@ -389,11 +390,15 @@
       applyActiveMatchFilter();
     };
 
-    fetchJson("data/news.json").then((items) => {
-      const list = document.querySelector("[data-news-list]");
-      if (!list || !Array.isArray(items) || !items.length) return;
-      list.innerHTML = sortedNews(items).map((item, index) => {
-        const isFeatured = item.featured || index === 0;
+    const newsList = document.querySelector("[data-news-list]");
+    if (newsList) fetchJson("data/news.json").then((items) => {
+      if (!Array.isArray(items)) throw new Error("Invalid news data");
+      const isArchive = newsList.dataset.newsList === "archive";
+      const allNews = sortedNews(items);
+      const visibleNews = isArchive ? allNews.slice(homepageNewsLimit) : allNews.slice(0, homepageNewsLimit);
+      const heading = isArchive ? "h2" : "h3";
+      newsList.innerHTML = visibleNews.map((item, index) => {
+        const isFeatured = !isArchive && (item.featured || index === 0);
         const image = normalizePath(item.image);
         const cardClass = isFeatured ? "news-card news-card--featured reveal is-visible" : "news-card reveal is-visible";
         const imageHtml = isFeatured && image
@@ -404,14 +409,17 @@
           <div>
             <span class="tag">${escapeHtml(item.tag)}</span>
             <time datetime="${escapeHtml(item.date)}">${formatDate(item.date)}</time>
-            <h3>${escapeHtml(item.title)}</h3>
+            <${heading}>${escapeHtml(item.title)}</${heading}>
             <p>${escapeHtml(item.summary)}</p>
             <span class="news-card__more">Pročitaj više</span>
           </div>
         `;
         return `<article class="${cardClass}"><a href="${escapeHtml(articleUrl(item))}" aria-label="Pročitaj novost: ${escapeHtml(item.title)}">${content}</a></article>`;
-      }).join("");
-    }).catch(() => {});
+      }).join("") || "<p>Trenutačno nema članaka za prikaz.</p>";
+    }).catch(() => {
+      const status = newsList.querySelector("[role='status']");
+      if (status) status.textContent = "Starije članke trenutačno nije moguće učitati. Pokušajte ponovno kasnije.";
+    });
 
     fetchJson("data/news.json").then((items) => {
       const article = document.querySelector("[data-news-article]");
