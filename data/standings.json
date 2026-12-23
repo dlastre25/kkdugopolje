@@ -193,5 +193,35 @@
     "category": "u10",
     "categoryLabel": "U10 liga",
     "club": "Solin"
+  },
+  {
+    "category": "djecaci-u12",
+    "categoryLabel": "Dječaci U12 Grupa A",
+    "club": "Alkar"
+  },
+  {
+    "category": "djecaci-u12",
+    "categoryLabel": "Dječaci U12 Grupa A",
+    "club": "Podstrana"
+  },
+  {
+    "category": "djecaci-u12",
+    "categoryLabel": "Dječaci U12 Grupa A",
+    "club": "Split"
+  },
+  {
+    "category": "djecaci-u12",
+    "categoryLabel": "Dječaci U12 Grupa A",
+    "club": "Solin"
+  },
+  {
+    "category": "djecaci-u12",
+    "categoryLabel": "Dječaci U12 Grupa A",
+    "club": "Koš.Aak.Split"
+  },
+  {
+    "category": "djecaci-u12",
+    "categoryLabel": "Dječaci U12 Grupa A",
+    "club": "Brač"
   }
 ]

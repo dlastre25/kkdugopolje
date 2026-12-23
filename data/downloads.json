@@ -34,5 +34,17 @@
     "title": "U10 liga",
     "description": "Mini liga dječaka 2017. godište i mlađi, sezona 2026/27",
     "file": "assets/U10 LIGA.pdf"
+  },
+  {
+    "category": "djecaci-u12",
+    "title": "Dječaci U12",
+    "description": "Grupa A - sezona 2026/27",
+    "file": "assets/djecaci-u12-A.pdf"
+  },
+  {
+    "category": "djecaci-u12",
+    "title": "Dječaci U12",
+    "description": "Grupa B - sezona 2026/27",
+    "file": "assets/djecaci-u12-B.pdf"
   }
 ]
